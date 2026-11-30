@@ -43,7 +43,7 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'msr-shot-'));
   const chrome = spawn(CHROME, [
-    '--headless=new', '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--lang=nl',
+    '--headless=new', '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--lang=en',
     `--user-data-dir=${profile}`, `--load-extension=${EXT}`, `--remote-debugging-port=${PORT}`,
     '--window-size=1280,800', 'about:blank',
   ], { stdio: 'ignore' });
@@ -77,6 +77,10 @@ async function main() {
 
   async function shot(name) {
     await sleep(1500);
+    // Google's own promo bubble and hover tooltips do not belong in a store screenshot.
+    await evaluate(`(() => { for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.width < 260 && r.height < 140 && /goo\.gle/.test(el.textContent || '')) el.style.visibility = 'hidden'; } })()`);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 700, y: 300 });
+    await sleep(600);
     const r = await send('Page.captureScreenshot', { format: 'png' });
     const file = path.join(out, name);
     fs.writeFileSync(file, Buffer.from(r.result.data, 'base64'));
@@ -84,7 +88,7 @@ async function main() {
   }
 
   const results = {};
-  results.nl = await openMaps('https://www.google.com/maps/@35.6,139.7,6z?hl=nl');
+  results.nl = await openMaps('https://www.google.com/maps/@35.6,139.7,6z?hl=en');
   console.log('widget (Tokyo, 6z):', results.nl);
   if (process.env.MSR_DIAG || !results.nl) { // diagnostics
     console.log('page:', await evaluate(`location.href + ' | widget: ' + !!document.getElementById('msr-widget') + ' | title: ' + document.title`));
@@ -95,7 +99,7 @@ async function main() {
     console.log('installed extensions:', ids.length ? ids : String(txt).slice(0, 400));
     const at = String(txt).indexOf('Maps scale reference'); if (at >= 0) console.log('ours:', String(txt).slice(Math.max(0, at - 600), at + 900).replace(/\s+/g, ' '));
   }
-  if (results.nl) await shot('1-nederland-japan.png');
+  if (results.nl) await shot('1-netherlands-japan.png');
 
   if (address) {
     // Find the real id (the hash-of-path rule is not reliable across browsers): read extensions-internals.
@@ -120,9 +124,9 @@ async function main() {
       results.address = r;
       results.areas = await evaluate(`new Promise((r) => chrome.storage.local.get(null, (l) => r((l.areas || []).map((a) => a.name + ' ' + a.width_m + 'x' + a.height_m))))`);
       console.log('stored areas:', results.areas);
-      results.city = await openMaps('https://www.google.com/maps/@40.7484,-73.9857,12z?hl=nl');
+      results.city = await openMaps('https://www.google.com/maps/@40.7484,-73.9857,12z?hl=en');
       console.log('widget (Manhattan, 12z):', results.city);
-      if (results.city) await shot('2-gemeente-manhattan.png');
+      if (results.city) await shot('3-dutch-address-manhattan.png');
     }
   }
 
@@ -150,9 +154,9 @@ async function main() {
     }
     results.stored = await evaluate(`new Promise((r) => chrome.storage.local.get(null, (l) => r((l.places || []).map((a) => a.name + ' ' + Math.round(a.width_m / 1000) + 'x' + Math.round(a.height_m / 1000) + ' km'))))`);
     console.log('stored places:', results.stored);
-    results.placeMap = await openMaps('https://www.google.com/maps/@-29,24.7,3z?hl=nl');
+    results.placeMap = await openMaps(process.env.MSR_PLACE_URL || 'https://www.google.com/maps/@-29,24.7,3z?hl=en');
     console.log('widget (southern Africa, 3z):', results.placeMap);
-    if (results.placeMap) await shot('3-eigen-referentie.png');
+    if (results.placeMap) await shot('2-own-place.png');
   }
 
   ws.close();
@@ -161,7 +165,7 @@ async function main() {
   await sleep(500);
   try { fs.rmSync(profile, { recursive: true, force: true }); fs.rmSync(EXT, { recursive: true, force: true }); } catch (e) { /* may still be locked */ }
   const ok = !!results.nl && (!address || (results.areas && results.areas.length === 3 && !!results.city))
-    && (!placeList.length || (results.stored && results.stored.length === placeList.length && /South Africa/.test(results.placeMap || '')));
+    && (!placeList.length || (results.stored && results.stored.length === placeList.length && !!results.placeMap));
   console.log(ok ? 'E2E OK' : 'E2E FAILED');
   process.exit(ok ? 0 : 1);
 }

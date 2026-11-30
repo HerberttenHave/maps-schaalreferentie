@@ -2,7 +2,7 @@
 
 **Nederlands** hieronder, **English** further down. Webversie voor telefoon / web version for phones: **https://herberttenhave.github.io/maps-schaalreferentie/**
 
-![Nederland naast Japan](store/screenshots/1-nederland-japan.png)
+![The Netherlands next to Japan](store/screenshots/1-netherlands-japan.png)
 
 ---
 

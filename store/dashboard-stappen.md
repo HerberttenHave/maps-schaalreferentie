@@ -1,7 +1,7 @@
 # Chrome Web Store: stappen in de Developer Dashboard
 
 Dashboard: https://chrome.google.com/webstore/devconsole
-Bestanden: nieuwste zip in `dist\` (nu `maps-schaalreferentie-1.1.6.zip`), screenshots in `store\screenshots\`, teksten in `store\listing.md`.
+Bestanden: nieuwste zip in `dist\` (nu `maps-schaalreferentie-1.2.4.zip`), screenshots in `store\screenshots\`, teksten in `store\listing.md`.
 
 ## 1. Item aanmaken
 
@@ -11,13 +11,13 @@ Bestanden: nieuwste zip in `dist\` (nu `maps-schaalreferentie-1.1.6.zip`), scree
 
 ## 2. Store listing
 
-- **Title**: komt uit de manifest (Maps schaalreferentie).
-- **Summary**: Zie hoe groot iets is op Google Maps: Nederland, je provincie, gemeente, wijk of buurt op dezelfde schaal als de kaart.
-- **Description**: de tekst onder "Uitgebreide omschrijving" in `store\listing.md` (van "Je kijkt op Google Maps..." tot en met de regel over Google LLC).
+- **Title**: komt uit de manifest (Maps scale reference).
+- **Summary**: komt uit de manifest: See how big something is on Google Maps: a place you know (your country, town or island) drawn at the scale of the map.
+- **Description**: de tekst onder "Uitgebreide omschrijving" in `store\listing.md` (van "You look at a city..." tot en met de regel over Google LLC).
 - **Category**: Productivity > Tools (of Workflow & Planning als Tools ontbreekt).
-- **Language**: Nederlands.
+- **Language**: English.
 - **Store icon**: `extension\icons\icon128.png` (vaak al overgenomen uit de zip).
-- **Screenshots**: `store\screenshots\1-nederland-japan.png` en `store\screenshots\2-gemeente-manhattan.png` (1280 x 800).
+- **Screenshots**: `store\screenshots\1-netherlands-japan.png` en `store\screenshots\2-paris-new-york.png` (1280 x 800, Google Maps in het Engels).
 - **Promo tile** en **video**: overslaan.
 - **Official URL / Homepage**: https://github.com/HerberttenHave/maps-schaalreferentie
 - **Support URL**: https://github.com/HerberttenHave/maps-schaalreferentie/issues
@@ -25,11 +25,11 @@ Bestanden: nieuwste zip in `dist\` (nu `maps-schaalreferentie-1.1.6.zip`), scree
 
 ## 3. Privacy
 
-- **Single purpose**: Toont rechtsonder in Google Maps een bekende vorm (Nederland, provincie, gemeente, wijk, buurt) op de schaal van de kaart, zodat de gebruiker de grootte van wat hij bekijkt kan inschatten.
-- **Permission justification, storage**: Bewaart instellingen (vensterformaat, positie, aan/uit) en de door de gebruiker opgeslagen referentiegebieden.
-- **Host permission justification** (api.pdok.nl, service.pdok.nl): Zoekt het door de gebruiker ingevulde adres op bij PDOK (Nederlandse overheidsdienst voor geo-informatie) en haalt de omtrekken van gemeente, wijk en buurt op. Alleen op verzoek van de gebruiker.
+- **Single purpose**: Shows a place the user knows (a country, town or island) in the bottom right corner of Google Maps, drawn at the scale of the map, so the user can judge the size of what is on screen.
+- **Permission justification, storage**: Stores settings (panel size, position, on or off) and the reference places the user saved.
+- **Host permission justification** (api.pdok.nl, service.pdok.nl): Looks up the Dutch address the user entered at PDOK (the Dutch government service for geo information) and fetches the outlines of the municipality, district and neighbourhood. Only at the request of the user.
 - **Are you using remote code?**: No.
-- **Data usage**: alleen **Location** aanvinken (het adres dat de gebruiker zelf invult). Daaronder de drie verklaringen aanvinken: niet verkopen, niet voor andere doelen, niet voor kredietwaardigheid of leningen.
+- **Data usage**: alleen **Location** aanvinken (het adres of de plaatsnaam die de gebruiker zelf invult). Daaronder de drie verklaringen aanvinken: niet verkopen, niet voor andere doelen, niet voor kredietwaardigheid of leningen.
 - **Privacy policy URL**: https://github.com/HerberttenHave/maps-schaalreferentie/blob/main/store/privacy.md
 - Klik **Save draft**.
 
@@ -50,8 +50,8 @@ Bestanden: nieuwste zip in `dist\` (nu `maps-schaalreferentie-1.1.6.zip`), scree
 - De link in `store\whatsapp.md`, de README en de twee concept-mails vervangen door de store-link.
 - Nieuwe versie uitbrengen: versienummer in `extension\manifest.json` ophogen, `tools\package.ps1` draaien, op het tabblad Package de nieuwe zip uploaden, opnieuw indienen.
 
-## Nieuwe versie na goedkeuring (1.1.0 is ingediend, 1.1.6 staat klaar)
+## Nieuwe versie na goedkeuring (1.1.0 is ingediend, 1.2.4 staat klaar)
 
 1. Open het item in de dashboard, tabblad **Package**, klik **Upload new package** en kies de nieuwste zip uit `dist\`.
-2. Tabblad **Store listing**: vervang de twee screenshots door de nieuwe uit `store\screenshots\` (transparante omtrek) en plak de bijgewerkte omschrijving uit `store\listing.md`.
+2. Tabblad **Store listing**: zet **Language** op English, vervang de twee screenshots door de nieuwe uit `store\screenshots\` en plak de Engelse omschrijving uit `store\listing.md`. Tabblad **Privacy**: plak de Engelse teksten uit stap 3 hierboven.
 3. **Submit for review**. Een update wordt meestal sneller beoordeeld dan een eerste versie.
