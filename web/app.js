@@ -307,6 +307,9 @@
   const widget = $('msr-widget');
   const nameEl = widget.querySelector('.msr-name');
   const sizeEl = widget.querySelector('.msr-size');
+  const headEl = widget.querySelector('.msr-head');
+  const footEl = widget.querySelector('.msr-foot');
+  let labelLift = 0;
   const pinBtn = widget.querySelector('[data-act="auto"]');
   const canvas = widget.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -544,13 +547,20 @@
     // the projected shape onto the target, because its size depends on the latitude it lands on.
     let ox = r.left + W / 2 - ((b[0] + b[2]) / 2) * s;
     let oy = r.top + (mid ? H / 2 + ((b[1] + b[3]) / 2) * s : (H - 4) + b[1] * s);
-    let phi1 = 0;
+    let phi1 = 0, bb = null;
     for (let pass = 0; pass < 3; pass++) {
       phi1 = latAtOffset(view.lat, zoom, oy - H0 / 2) * RAD;
-      const bb = projectShape(pc, phi1, ox, oy, K);
+      bb = projectShape(pc, phi1, ox, oy, K);
       if (pass === 2) break;
       ox += tx - (bb[0] + bb[2]) / 2;
       oy += ty - (mid ? (bb[1] + bb[3]) / 2 : bb[3]);
+    }
+    // A centred shape that is smaller than the frame leaves a gap above the label row: lift name, size
+    // and tools so they read directly under the drawn outline, as they do for a bottom-anchored shape.
+    const lift = mid ? Math.max(0, Math.round(r.top + H - 4 - bb[3])) : 0;
+    if (lift !== labelLift) {
+      labelLift = lift;
+      headEl.style.transform = footEl.style.transform = lift ? 'translateY(' + (-lift) + 'px)' : '';
     }
 
     // Outline only, no fill, no panel background: the shape lies over the map like a stencil.
