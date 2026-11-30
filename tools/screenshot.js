@@ -93,7 +93,7 @@ async function main() {
     const txt = await evaluate('document.body.innerText');
     const ids = [...String(txt).matchAll(/"id": "([a-p]{32})"[\s\S]*?"location": "([^"]+)"[\s\S]*?"name": "([^"]+)"/g)].map((m) => m.slice(1).join(' '));
     console.log('installed extensions:', ids.length ? ids : String(txt).slice(0, 400));
-    const at = String(txt).indexOf('Maps schaalreferentie'); if (at >= 0) console.log('ours:', String(txt).slice(Math.max(0, at - 600), at + 900).replace(/\s+/g, ' '));
+    const at = String(txt).indexOf('Maps scale reference'); if (at >= 0) console.log('ours:', String(txt).slice(Math.max(0, at - 600), at + 900).replace(/\s+/g, ' '));
   }
   if (results.nl) await shot('1-nederland-japan.png');
 
@@ -102,18 +102,18 @@ async function main() {
     await send('Page.navigate', { url: 'chrome://extensions-internals/' });
     await sleep(1500);
     const txt = String(await evaluate('document.body.innerText'));
-    const m = /"id": "([a-p]{32})"(?:(?!"id": )[\s\S])*?"name": "Maps schaalreferentie"/.exec(txt);
+    const m = /"id": "([a-p]{32})"(?:(?!"id": )[\s\S])*?"name": "Maps scale reference"/.exec(txt);
     const extId = m ? m[1] : extensionId(EXT);
     const popup = `chrome-extension://${extId}/popup.html`;
     await send('Page.navigate', { url: popup });
     await sleep(1500);
     const title = await evaluate('document.title');
-    if (title !== 'Maps schaalreferentie') { console.log('popup not reachable at', popup, '(title', title, ')'); }
+    if (title !== 'Maps scale reference') { console.log('popup not reachable at', popup, '(title', title, ')'); }
     else {
       const r = await evaluate(`(async () => {
         document.getElementById('addrInput').value = ${JSON.stringify(address)};
         document.getElementById('addrBtn').click();
-        for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = document.getElementById('addrMsg').textContent; if (t && !/Opzoeken/.test(t)) return t; }
+        for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = document.getElementById('addrMsg').textContent; if (t && !/Looking up/.test(t)) return t; }
         return 'timeout';
       })()`);
       console.log('popup address:', r);
@@ -133,7 +133,7 @@ async function main() {
     await send('Page.navigate', { url: 'chrome://extensions-internals/' });
     await sleep(1500);
     const txt = String(await evaluate('document.body.innerText'));
-    const m = /"id": "([a-p]{32})"(?:(?!"id": )[\s\S])*?"name": "Maps schaalreferentie"/.exec(txt);
+    const m = /"id": "([a-p]{32})"(?:(?!"id": )[\s\S])*?"name": "Maps scale reference"/.exec(txt);
     await send('Page.navigate', { url: `chrome-extension://${m ? m[1] : extensionId(EXT)}/popup.html` });
     await sleep(1500);
     results.places = [];
@@ -141,7 +141,7 @@ async function main() {
       const r = await evaluate(`(async () => {
         document.getElementById('placeInput').value = ${JSON.stringify(q)};
         document.getElementById('placeBtn').click();
-        for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = document.getElementById('placeMsg').textContent; if (t && !t.includes('opzoeken...')) return t; }
+        for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = document.getElementById('placeMsg').textContent; if (t && !t.includes('Looking up')) return t; }
         return 'timeout';
       })()`);
       console.log('popup place', q + ':', r);
@@ -161,7 +161,7 @@ async function main() {
   await sleep(500);
   try { fs.rmSync(profile, { recursive: true, force: true }); fs.rmSync(EXT, { recursive: true, force: true }); } catch (e) { /* may still be locked */ }
   const ok = !!results.nl && (!address || (results.areas && results.areas.length === 3 && !!results.city))
-    && (!placeList.length || (results.stored && results.stored.length === placeList.length && /Zuid-Afrika/.test(results.placeMap || '')));
+    && (!placeList.length || (results.stored && results.stored.length === placeList.length && /South Africa/.test(results.placeMap || '')));
   console.log(ok ? 'E2E OK' : 'E2E FAILED');
   process.exit(ok ? 0 : 1);
 }

@@ -8,6 +8,9 @@ let settings = { ...DEFAULTS };
 let local = { ...LOCAL_DEFAULTS };
 
 const $ = (id) => document.getElementById(id);
+// Built-in references carry Dutch names in references.js (shared with the web version); show them in English.
+const EN_NAMES = { nl: 'The Netherlands', km2: '1 square kilometre', voetbalveld: 'Football pitch' };
+const refName = (r) => EN_NAMES[r.id] || r.name;
 
 function fmtLen(m) {
   if (m >= 10000) return Math.round(m / 1000) + ' km';
@@ -32,7 +35,7 @@ function refRow(r) {
   cb.addEventListener('change', () => setDisabled(r.id, !cb.checked));
   row.appendChild(cb);
   const name = document.createElement('span');
-  name.textContent = r.name;
+  name.textContent = refName(r);
   name.title = r.source || '';
   row.appendChild(name);
   const size = document.createElement('span');
@@ -43,7 +46,7 @@ function refRow(r) {
     const del = document.createElement('button');
     del.className = 'del';
     del.textContent = '✕';
-    del.title = 'Verwijderen';
+    del.title = 'Remove';
     del.addEventListener('click', (e) => {
       e.preventDefault();
       if (r.place) {           // own world reference, kept in storage.local (too large for sync)
@@ -70,7 +73,7 @@ function renderRefs() {
   const det = document.createElement('details');
   const on = provinces.filter((p) => !(settings.disabled || []).includes(p.id)).length;
   const sum = document.createElement('summary');
-  sum.textContent = 'Provincies (' + on + ' van ' + provinces.length + ' aan)';
+  sum.textContent = 'Dutch provinces (' + on + ' of ' + provinces.length + ' on)';
   det.appendChild(sum);
   for (const r of provinces) det.appendChild(refRow(r));
   box.appendChild(det);
@@ -100,19 +103,19 @@ async function refreshState() {
   const st = await sendToTab(await activeTab(), { type: 'msr:state' });
   const el = $('state');
   const btn = $('capBtn');
-  if (!st) { el.textContent = 'Open Google Maps in dit tabblad om de referentie te zien.'; btn.disabled = true; return; }
+  if (!st) { el.textContent = 'Open Google Maps in this tab to see the reference.'; btn.disabled = true; return; }
   btn.disabled = !st.view;
   el.textContent = st.view
-    ? 'Nu: ' + (st.current ? st.current.name : '-') + (st.pinnedId ? ' (vastgezet)' : '') + ' · 100 px ≈ ' + fmtLen(st.view.mpp * 100) + ' (' + st.view.mode + ')'
-    : 'Nog geen kaartpositie in de URL; beweeg de kaart even.';
+    ? 'Now: ' + (st.current ? refName(st.current) : '-') + (st.pinnedId ? ' (pinned)' : '') + ' · 100 px ≈ ' + fmtLen(st.view.mpp * 100) + ' (' + st.view.mode + ')'
+    : 'No map position in the URL yet; move the map a little.';
 }
 
 async function capture() {
   const resp = await sendToTab(await activeTab(), { type: 'msr:capture', name: $('capName').value });
   const msg = $('msg');
-  if (!resp || resp.error) { msg.className = 'msg err'; msg.textContent = (resp && resp.error) || 'Geen Google Maps-tabblad actief.'; return; }
+  if (!resp || resp.error) { msg.className = 'msg err'; msg.textContent = (resp && resp.error) || 'No Google Maps tab active.'; return; }
   msg.className = 'msg';
-  msg.textContent = 'Opgeslagen: ' + resp.ref.name + ' (' + fmtLen(resp.ref.width_m) + ' × ' + fmtLen(resp.ref.height_m) + ')';
+  msg.textContent = 'Saved: ' + resp.ref.name + ' (' + fmtLen(resp.ref.width_m) + ' × ' + fmtLen(resp.ref.height_m) + ')';
   $('capName').value = '';
   chrome.storage.sync.get(DEFAULTS, (s) => { settings = { ...DEFAULTS, ...s }; renderRefs(); });
 }
@@ -122,13 +125,13 @@ async function setAddress() {
   const msg = $('addrMsg');
   if (!q) return;
   msg.className = 'msg';
-  msg.textContent = 'Opzoeken bij PDOK...';
+  msg.textContent = 'Looking up at PDOK...';
   $('addrBtn').disabled = true;
   try {
     const geo = await MSR_PDOK.geocode(q);
-    if (!geo) throw new Error('Adres niet gevonden. Probeer "straat huisnummer, plaats".');
+    if (!geo) throw new Error('Address not found. Try "street number, town".');
     const areas = await MSR_PDOK.fetchAreas(geo, MSR_GEO);
-    if (!areas.length) throw new Error('Geen gebiedsomtrekken gevonden voor dit adres.');
+    if (!areas.length) throw new Error('No area outlines found for this address.');
     const markers = {};
     if (geo.lon != null) {
       for (const a of areas) { const m = MSR_GEO.markerFor(a, geo.lon, geo.lat); if (m) a.marker = m; }
@@ -140,7 +143,7 @@ async function setAddress() {
     await new Promise((res) => chrome.storage.local.set({ areas, markers, address: local.address }, res));
     if (prov) setDisabled(prov.id, false);
     setDisabled('amsterdam-centrum', true);   // your own city replaces the Amsterdam example
-    msg.textContent = 'Ingesteld: ' + areas.map((a) => a.name).join(', ') + (prov ? ', ' + prov.name : '') + '.';
+    msg.textContent = 'Set: ' + areas.map((a) => a.name).join(', ') + (prov ? ', ' + prov.name : '') + '.';
     $('addrInput').value = '';
     renderAddress();
     renderRefs();
@@ -167,29 +170,29 @@ async function addPlace() {
   const msg = $('placeMsg');
   if (!q) return;
   msg.className = 'msg';
-  msg.textContent = 'Omtrek opzoeken...';
+  msg.textContent = 'Looking up the outline...';
   $('placeBtn').disabled = true;
   try {
-    const found = await MSR_PLACES.find(q, 'nl', chrome.runtime.getURL('world.json'));
+    const found = await MSR_PLACES.find(q, 'en', chrome.runtime.getURL('world.json'));
     const shape = found && MSR_PLACES.project(found.geoms, MSR_GEO);
     if (!shape) {
       msg.className = 'msg err';
-      msg.textContent = 'Geen omtrek gevonden. Probeer een andere naam.';
+      msg.textContent = 'No outline found. Try another name.';
     } else {
       const ref = { id: 'place-' + found.key, name: found.name, custom: true, place: true, source: found.source, ...shape };
       local.places = (local.places || []).filter((p) => p.id !== ref.id).concat([ref]);
       await new Promise((res) => chrome.storage.local.set({ places: local.places }, res));
       if ((settings.disabled || []).includes(ref.id)) setDisabled(ref.id, false);
       const pinned = await sendToTab(await activeTab(), { type: 'msr:pin', id: ref.id });
-      msg.textContent = 'Toegevoegd: ' + ref.name + ' (' + fmtLen(ref.width_m) + ' × ' + fmtLen(ref.height_m) + ').' +
-        (pinned ? ' Staat nu vast op de kaart; "auto" keert terug naar automatisch.' : '');
+      msg.textContent = 'Added: ' + ref.name + ' (' + fmtLen(ref.width_m) + ' × ' + fmtLen(ref.height_m) + ').' +
+        (pinned ? ' It is now fixed on the map; "auto" returns to automatic.' : '');
       $('placeInput').value = '';
       renderRefs();
       refreshState();
     }
   } catch (e) {
     msg.className = 'msg err';
-    msg.textContent = 'Opzoeken mislukt, probeer het later opnieuw.';
+    msg.textContent = 'Lookup failed, please try again later.';
   }
   $('placeBtn').disabled = false;
 }

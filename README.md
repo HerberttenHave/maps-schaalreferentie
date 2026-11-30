@@ -30,10 +30,10 @@ Safari en Firefox worden niet ondersteund.
 
 ### Gebruik
 
-- Klik op het extensie-icoon en vul onder **Mijn adres** je adres in. De extensie zoekt het op bij PDOK (de Nederlandse geo-dienst van de overheid) en haalt je gemeente, wijk en buurt op uit de CBS-kaarten, met een blauw stipje op je adres. Je provincie wordt tegelijk aangezet. Alleen Nederlandse adressen; het adres blijft op je computer.
+- Klik op het extensie-icoon en vul onder **My Dutch address** je adres in (de extensie is Engelstalig). De extensie zoekt het op bij PDOK (de Nederlandse geo-dienst van de overheid) en haalt je gemeente, wijk en buurt op uit de CBS-kaarten, met een blauw stipje op je adres. Je provincie wordt tegelijk aangezet. Alleen Nederlandse adressen; het adres blijft op je computer.
 - Het venster kiest automatisch de grootste referentie die past. Bij de wissel licht de naam even oranje op.
 - Klik op het venster om zelf een kleinere referentie te kiezen; bij hover verschijnen knoppen (grotere, **auto**, kleinere, verbergen). Slepen mag, de positie wordt onthouden.
-- **Huidige kaartuitsnede opslaan**: zoom zo in dat een gebied het scherm vult, geef een naam en sla het op als rechthoek. Werkt overal ter wereld.
+- **Save the current map view**: zoom zo in dat een gebied het scherm vult, geef een naam en sla het op als rechthoek. Werkt overal ter wereld.
 - Onderin het venster staat de schaal, bijvoorbeeld "100 px ≈ 1,2 km".
 
 ### Privacy
@@ -62,7 +62,7 @@ Nederland en de provincies: CBS Gebiedsindelingen 2024 (gegeneraliseerd) via PDO
 
 A Chrome extension that draws a shape you know in the bottom-right corner of Google Maps, at exactly the scale of the map you are looking at. Zoomed far out you see a small Netherlands. Zoom in and it grows until it no longer fits, then the extension switches to your province, municipality, district, neighbourhood, one square kilometre and finally a football pitch. You always have a size you know next to what you are looking at.
 
-The built-in shapes are Dutch (the Netherlands and its provinces; address lookup covers Dutch addresses only), but you can save any area in the world as your own reference: zoom in until it fills the screen and store it from the popup.
+The built-in shapes are Dutch (the Netherlands and its provinces; address lookup covers Dutch addresses only), but under **Any place in the world** in the popup you add any country, town or island as your own reference. The extension is in English.
 
 ### On your phone: the web version
 
@@ -84,10 +84,10 @@ Safari and Firefox are not supported.
 
 ### Use
 
-- Click the extension icon. Under **Mijn adres** enter a Dutch address to get your municipality, district and neighbourhood (looked up at PDOK, the Dutch national geo service) with a blue dot on your address. The address stays on your computer.
+- Click the extension icon. Under **My Dutch address** enter a Dutch address to get your municipality, district and neighbourhood (looked up at PDOK, the Dutch national geo service) with a blue dot on your address. The address stays on your computer.
 - The panel automatically shows the largest reference that fits. The name flashes orange when it switches.
 - Click the panel to pick a smaller reference yourself; hovering shows buttons (larger, **auto**, smaller, hide). Drag it anywhere, the position is remembered.
-- **Huidige kaartuitsnede opslaan** (save current map view): zoom until an area fills the screen, give it a name and save it as a rectangle. Works anywhere in the world.
+- **Save the current map view**: zoom until an area fills the screen, give it a name and save it as a rectangle. Works anywhere in the world.
 - The bottom line shows the scale, for example "100 px ≈ 1.2 km".
 
 The interface is in Dutch for now.

@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Maps schaalreferentie",
-  "version": "1.2.3",
-  "description": "Zie hoe groot iets is op Google Maps: een bekende vorm (Nederland, je provincie, gemeente, wijk, buurt) op dezelfde schaal als de kaart.",
+  "name": "Maps scale reference",
+  "version": "1.2.4",
+  "description": "See how big something is on Google Maps: a place you know (your country, town or island) drawn at the scale of the map.",
   "permissions": ["storage"],
   "host_permissions": ["https://api.pdok.nl/*", "https://service.pdok.nl/*"],
   "action": {
-    "default_title": "Maps schaalreferentie",
+    "default_title": "Maps scale reference",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
   },

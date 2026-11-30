@@ -84,6 +84,9 @@
     return { lat, lng, mpp, mode, approx };
   }
 
+  // Built-in references carry Dutch names in references.js (shared with the web version); show them in English.
+  const EN_NAMES = { nl: 'The Netherlands', km2: '1 square kilometre', voetbalveld: 'Football pitch' };
+
   // ---------- widget ----------
   let widget, nameEl, sizeEl, canvas, ctx, pinBtn, toolsEl;
   function build() {
@@ -91,12 +94,12 @@
     widget.id = 'msr-widget';
     widget.innerHTML =
       '<canvas></canvas>' +
-      '<div class="msr-head" title="Tik of klik om te selecteren, sleep om te verplaatsen"><span class="msr-name"></span><span class="msr-size"></span></div>' +
+      '<div class="msr-head" title="Tap or click to select, drag to move"><span class="msr-name"></span><span class="msr-size"></span></div>' +
       '<div class="msr-foot"><span class="msr-tools">' +
-      '<button data-act="prev" title="Grotere referentie">&#9664;</button>' +
-      '<button data-act="auto" class="msr-pin" title="Terug naar automatisch">auto</button>' +
-      '<button data-act="next" title="Kleinere referentie">&#9654;</button>' +
-      '<button data-act="hide" title="Verbergen tot herladen">&#10005;</button>' +
+      '<button data-act="prev" title="Larger reference">&#9664;</button>' +
+      '<button data-act="auto" class="msr-pin" title="Back to automatic">auto</button>' +
+      '<button data-act="next" title="Smaller reference">&#9654;</button>' +
+      '<button data-act="hide" title="Hide until reload">&#10005;</button>' +
       '</span></div>';
     document.documentElement.appendChild(widget);
     nameEl = widget.querySelector('.msr-name');
@@ -247,7 +250,7 @@
       nameEl.classList.add('msr-flash');
       setTimeout(() => { if (performance.now() >= flashUntil) nameEl.classList.remove('msr-flash'); }, 1250);
     }
-    nameEl.textContent = ref.name;
+    nameEl.textContent = EN_NAMES[ref.id] || ref.name;
     sizeEl.textContent = fmtLen(ref.width_m) + ' × ' + fmtLen(ref.height_m);
     pinBtn.style.visibility = pinnedId ? '' : 'hidden';
 
@@ -328,19 +331,19 @@
       if (!msg || typeof msg.type !== 'string') return;
       if (msg.type === 'msr:state') {
         const ref = view ? chooseReference(view.mpp) : null;
-        reply({ view, current: ref ? { id: ref.id, name: ref.name } : null, pinnedId });
+        reply({ view, current: ref ? { id: ref.id, name: ref.name } : null, pinnedId });   // the popup translates built-in names itself
       } else if (msg.type === 'msr:capture') {
-        if (!view) { reply({ error: 'Geen kaartpositie gevonden in de URL.' }); return; }
+        if (!view) { reply({ error: 'No map position found in the URL.' }); return; }
         const w = Math.round(window.innerWidth * view.mpp);
         const h = Math.round(window.innerHeight * view.mpp);
-        const name = (msg.name || '').trim() || ('Uitsnede ' + new Date().toLocaleDateString('nl-NL'));
+        const name = (msg.name || '').trim() || ('Map view ' + new Date().toLocaleDateString('en-GB'));
         const ref = {
           id: 'custom-' + Date.now(),
           name, width_m: w, height_m: h,
           bbox: [-w / 2, -h / 2, w / 2, h / 2],
           polygons: [[[[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]]]],
           center: [view.lat, view.lng],
-          source: 'Eigen kaartuitsnede, ' + new Date().toISOString().slice(0, 10),
+          source: 'Own map view, ' + new Date().toISOString().slice(0, 10),
           custom: true,
         };
         const custom = (settings.custom || []).concat([ref]);

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Maps schaalreferentie</title>
+<title>Maps scale reference</title>
 <style>
   body { width: 330px; margin: 0; padding: 12px 14px; font: 13px/1.4 Roboto, Arial, sans-serif; color: #202124; }
   h1 { font-size: 14px; margin: 0 0 8px; font-weight: 500; }
@@ -24,52 +24,53 @@
   .toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
   .msg { font-size: 12px; margin-top: 4px; min-height: 16px; color: #188038; }
   .msg.err { color: #c5221f; }
+  [hidden] { display: none !important; }
   .addr { display: flex; align-items: center; gap: 6px; font-size: 12px; }
   .addr span { flex: 1; }
   .addr button { border: 0; background: transparent; color: #1a73e8; cursor: pointer; font: inherit; font-size: 12px; padding: 0; }
 </style>
 </head>
 <body>
-  <h1>Maps schaalreferentie</h1>
-  <label class="toggle"><input type="checkbox" id="enabled"> Referentie tonen op Google Maps</label>
+  <h1>Maps scale reference</h1>
+  <label class="toggle"><input type="checkbox" id="enabled"> Show the reference on Google Maps</label>
   <div class="state" id="state"></div>
 
-  <h2>Mijn adres</h2>
-  <div id="addrSet" class="addr" hidden><span id="addrLabel"></span><button id="addrClear">Verwijderen</button></div>
+  <h2>Any place in the world</h2>
+  <div class="cap">
+    <input id="placeInput" placeholder="Town, country or island">
+    <button id="placeBtn">Add</button>
+  </div>
+  <div class="hint">For example Greenland, South Africa, Europe, Texel or Bali. Countries and continents are built in; other places are looked up at OpenStreetMap.</div>
+  <div class="msg" id="placeMsg"></div>
+
+  <h2>My Dutch address</h2>
+  <div id="addrSet" class="addr" hidden><span id="addrLabel"></span><button id="addrClear">Remove</button></div>
   <div id="addrForm">
     <div class="cap">
-      <input id="addrInput" placeholder="Straat huisnummer, plaats">
-      <button id="addrBtn">Instellen</button>
+      <input id="addrInput" placeholder="Street number, town">
+      <button id="addrBtn">Set</button>
     </div>
-    <div class="hint">Je gemeente, wijk en buurt worden dan als referentie gebruikt, met een stipje op je adres. Alleen Nederlandse adressen (opgezocht via PDOK). Het adres blijft op deze computer.</div>
+    <div class="hint">Your municipality, district and neighbourhood become references, with a dot on your address. Dutch addresses only (looked up at PDOK). The address stays on this computer.</div>
   </div>
   <div class="msg" id="addrMsg"></div>
 
-  <h2>Eigen referentie (hele wereld)</h2>
-  <div class="cap">
-    <input id="placeInput" placeholder="Land, regio, stad of eiland">
-    <button id="placeBtn">Toevoegen</button>
-  </div>
-  <div class="hint">Bijvoorbeeld Groenland, Zuid-Afrika, Europa, Texel of Bali. Landen en werelddelen zitten in de extensie zelf; andere plaatsen worden opgezocht bij OpenStreetMap.</div>
-  <div class="msg" id="placeMsg"></div>
-
-  <h2>Referenties</h2>
+  <h2>Outlines</h2>
   <div id="refs"></div>
 
-  <h2>Huidige kaartuitsnede opslaan</h2>
+  <h2>Save the current map view</h2>
   <div class="cap">
-    <input id="capName" placeholder="Naam, bijv. mijn vakantie-eiland">
-    <button id="capBtn">Opslaan</button>
+    <input id="capName" placeholder="Name, e.g. my holiday island">
+    <button id="capBtn">Save</button>
   </div>
-  <div class="hint">Zoom op Google Maps zo in dat het gebied het scherm vult, en sla het op als rechthoek. Werkt overal ter wereld.</div>
+  <div class="hint">Zoom Google Maps until the area fills the screen and save it as a rectangle. Works anywhere in the world.</div>
   <div class="msg" id="msg"></div>
 
-  <h2>Venster</h2>
+  <h2>Panel</h2>
   <div class="sliders">
-    <span>Breedte</span><input type="range" id="boxW" min="140" max="420" step="10"><span id="boxWv"></span>
-    <span>Hoogte</span><input type="range" id="boxH" min="100" max="320" step="10"><span id="boxHv"></span>
+    <span>Width</span><input type="range" id="boxW" min="140" max="420" step="10"><span id="boxWv"></span>
+    <span>Height</span><input type="range" id="boxH" min="100" max="320" step="10"><span id="boxHv"></span>
   </div>
-  <div class="hint">Het venster is op de kaart te verslepen. Klik erop om handmatig een kleinere referentie te kiezen; "auto" keert terug naar automatisch.</div>
+  <div class="hint">You can drag the panel on the map. Click it to pick a smaller reference yourself; "auto" returns to automatic.</div>
   <script src="references.js"></script>
   <script src="geo.js"></script>
   <script src="pdok.js"></script>

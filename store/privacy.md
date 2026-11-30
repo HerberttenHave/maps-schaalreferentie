@@ -22,7 +22,7 @@ Geen analytics, geen cookies, geen advertenties, geen verkoop of doorgifte van g
 
 **Verwijderen**
 
-Je adres en gebieden verwijder je met de knop "Verwijderen" in de popup; een eigen referentie met het kruisje erachter. Alle gegevens verdwijnen als je de extensie verwijdert.
+Je adres en gebieden verwijder je met de knop "Remove" in de popup; een eigen referentie met het kruisje erachter. Alle gegevens verdwijnen als je de extensie verwijdert.
 
 **Contact**
 

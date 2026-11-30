@@ -8,7 +8,7 @@
 
   async function getJSON(url) {
     const r = await fetch(url, { headers: { Accept: 'application/json' } });
-    if (!r.ok) throw new Error('PDOK antwoordde ' + r.status + ' op ' + url.split('?')[0]);
+    if (!r.ok) throw new Error('PDOK answered ' + r.status + ' for ' + url.split('?')[0]);
     return r.json();
   }
 
